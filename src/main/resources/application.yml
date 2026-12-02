@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:tokens;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+  http:
+    client:
+      connect-timeout: 3s
+      read-timeout: 10s
+tokens:
+  # Must be longer than connect + read timeout, so a live holder never loses its lease mid-call.
+  lease-duration: 15s
+  refresh-skew: 60s
+  wait-timeout: 20s
+  # oauth.token-url / client-id / client-secret: set per provider to enable HttpOAuthClient
